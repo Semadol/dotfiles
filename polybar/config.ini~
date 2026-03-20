@@ -1,0 +1,691 @@
+;==========================================================
+;
+;
+;   ██████╗  ██████╗ ██╗  ██╗   ██╗██████╗  █████╗ ██████╗
+;   ██╔══██╗██╔═══██╗██║  ╚██╗ ██╔╝██╔══██╗██╔══██╗██╔══██╗
+;   ██████╔╝██║   ██║██║   ╚████╔╝ ██████╔╝███████║██████╔╝
+;   ██╔═══╝ ██║   ██║██║    ╚██╔╝  ██╔══██╗██╔══██║██╔══██╗
+;   ██║     ╚██████╔╝███████╗██║   ██████╔╝██║  ██║██║  ██║
+;   ╚═╝      ╚═════╝ ╚══════╝╚═╝   ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
+;
+;
+;   To learn more about how to configure Polybar
+;   go to https://github.com/polybar/polybar
+;
+;   The README contains a lot of information
+;
+;==========================================================
+
+[colors]
+#background = #282A2E
+#background-alt = #373B41
+#foreground = #C5C8C6
+#primary = #F0C674
+#secondary = #8ABEB7
+#alert = #A54242
+#disabled = #707880
+	bar_bg = ${xrdb:color0}
+	bar_fg = ${xrdb:color7}
+
+	border_col = ${xrdb:color0}
+
+	modules_bg = ${xrdb:color7}
+	modules_fg = ${xrdb:color0}
+
+	mod_bg = ${xrdb:color7}
+
+	modules_prefix_bg = ${xrdb:color7}
+	modules_prefix_fg = ${xrdb:color0}
+
+	urgent_bg  = ${xrdb:color1}
+	focused_bg = ${xrdb:color10}
+
+	essid_p_bg   = ${xrdb:color6}
+	down_p_bg    = #5e606c
+	cpu_p_bg     = ${xrdb:color5}
+	ram_p_bg     = ${xrdb:color11}
+	vol_p_bg     = #637b81
+	bright_p_bg  = #c29f6f
+	battery_p_bg = ${xrdb:color9}
+	time_p_bg    = ${xrdb:color10}
+[bar/base]
+	dpi		= 192
+	width		= 100%
+	height		= 18 
+	offset-x	= 0
+	offset-y	= 0
+	
+	background = ${colors.bar_bg} 
+	foreground = ${colors.bar_fg}
+	
+	border-bottom-size = 5 
+	border-top-size = 5
+	border-bottom-color = ${colors.bar_bg}
+	border-top-color = ${colors.bar_bg}
+	
+#	border-left-size = 20 
+#	border-right-size = 20
+	
+#	border-bottom-color = #000f0f0f
+#	border-top-color = #000f0f0f
+	
+	border-left-color = #000f0f0f
+	border-right-color = #000f0f0f
+	
+	spacing = 0
+	padding-left = 1 
+	padding-right = 1 
+	module-margin-left = 1 
+
+	font-N = <fontconfig pattern>;<vertical offset>
+	font-0 = "terminus:pixelsize=10;1" 
+	font-1 = "Wuncon Siji:size=4;2"
+#font-1 = lemon:pixelsize=10;1
+	font-2 = "ProggyClean Nerd Font Mono:size=4;2"
+#Kochi Gothic:size=4;1
+
+#Modules not used: previous playpause next
+	modules-left	= workspaces music 
+	modules-center	= xtitle 
+	modules-right	= temperature up down cpu ram volume date
+
+	fixed-center = true
+
+	monitor = LVDS-1
+	
+	wm-restack = bspwm
+	pin-workspaces = true
+	override-redirect = false
+	enable-ipc = true
+
+#	locale = en_DK.UTF-8
+[bar/mon2]
+	dpi = 192
+	width = 100%
+
+	bottom = true
+
+	background = #000f0f0f
+	foreground = #000f0f0f
+
+	border-left-color  = #000f0f0f
+	border-top-color   = #000f0f0f
+
+	border-left-size   = 10
+	border-bottom-size = 10
+
+	font-0 = lemon:pixelsize=10;1
+
+	modules-left = mon2
+
+	monitor = LVDS-1 
+
+
+;--------------------------------------------
+; modules                                   ;
+;--------------------------------------------
+
+[module/wireless-network]
+	type		= internal/network
+	interface 	= wlp9s0
+	interval 	= 1 
+#	upspeed-minwidth = 
+	accumulate-stats = true
+	unknown-as-up 	= true
+	speed-unit = 
+	
+	label-connected = "U: %upspeed% D: %downspeed%"
+[module/xwindow]
+	y-offset      = 10
+	type          = internal/xwindow
+	format        = <label>
+	label         = %title:0:50:%
+	label-padding = 3
+
+[module/date]
+	type     = internal/date
+	interval = 1.0
+	time     = "%I:%M %p"
+	label    = "%time%"
+
+	format         = <label>
+	format-padding = 0
+
+	label-background = ${xrdb:color21}
+	label-foreground = ${xrdb:color18}
+	label-padding    = 1 
+
+[module/previous]
+	type = custom/text
+
+	format = " "
+	format-background = ${xrdb:color0}
+	format-foreground = ${xrdb:color21}
+	format-padding = 0
+
+	click-left = mpc prev
+
+[module/playpause]
+	type = custom/script
+
+	exec = sh ~/.config/polybar/playpause.sh
+
+	interval= .5
+
+	label = %output%
+	label-background = ${xrdb:color0}
+	label-foreground = ${xrdb:color21}
+	label-padding = 1 
+
+	click-left = mpc toggle
+
+[module/next]
+	type = custom/text
+
+	format = " "
+	format-background = ${xrdb:color0}
+	format-foreground = ${xrdb:color21}
+	format-padding = 0
+
+	click-left = mpc next
+
+[module/music]
+	type = internal/mpd
+
+	host = 127.0.0.1
+	port = 6600
+
+	interval = 2
+
+	format-online = <icon-prev><label-song>
+
+	icon-prev		= 
+	icon-prev-background 	= ${xrdb:color12}
+	icon-prev-foreground	= ${colors.modules_prefix_fg}
+	icon-prev-padding	= 1
+
+	label-song		= "%title%"
+	label-song-padding 	= 1 
+	label-song-background 	= ${colors.modules_bg}
+	label-song-foreground 	= ${colors.modules_fg}
+
+	format-online-prefix-padding = 0
+[module/temperature]
+	type		= internal/temperature
+	interval 	= 1
+	thermal-zone	= 0
+	base-temperature = 40
+	warn-termperature = 70
+
+[module/xtitle]
+	type		= internal/xwindow
+	format		= <label>
+
+	label		= %title%
+	label-maxlen	= 50
+	label-empty	= %class% 
+#[module/battery]
+#	type          = internal/battery
+#	full-at       = 98
+#	battery       = BAT0
+#	adapter       = AC0
+#	poll-interval = 5
+#
+#	format-charging = <label-charging>
+#
+#	label-charging            = "%percentage%%"
+#	label-charging-background = ${xrdb:color7}
+#	label-charging-foreground = ${xrdb:color0}
+#	label-charging-padding    = 4
+#
+#	format-discharging = <label-discharging>
+#
+#	label-discharging            = "%percentage%%"
+#	label-discharging-background = ${xrdb:color7}
+#	label-discharging-foreground = ${xrdb:color0}
+#	label-discharging-padding    = 4
+#
+#	format-full = <label-full>
+#
+#	label-full            = "%percentage%%"
+#	label-full-background = ${xrdb:color7}
+#	label-full-foreground = ${xrdb:color0}
+#	label-full-padding    = 4
+#
+[module/volume]
+	type          = internal/pulseaudio
+	format-volume = <label-volume>
+
+	mapped = true
+
+	label-volume            = "%percentage%%"
+	label-volume-background = ${xrdb:color0}
+	label-volume-foreground = ${xrdb:color7}
+	label-volume-padding    = 1
+
+	format-muted = <label-muted>
+
+	label-muted            = "0% (muted)"
+	label-muted-background = ${xrdb:color0}
+	label-muted-foreground = ${xrdb:color7}
+	label-muted-padding    = 1
+
+	format-volume-padding = 0
+	format-muted-padding  = 0
+
+	ramp-headphones-0 = 
+[module/pipewire]
+	type		= custom/script
+	label		= "%output%"
+	
+	hook-0		= 
+[module/cpu]
+	type             = internal/cpu
+	interval         = 0.5
+	format           = <label>
+	label            = %percentage%%
+	label-background = ${colors.modules_bg}
+	label-foreground = ${colors.modules_fg}
+	label-padding    = 1
+
+	format-prefix = 
+
+	format-prefix-padding    = 1
+	format-prefix-background = ${colors.cpu_p_bg}
+	format-prefix-foreground = ${colors.modules_prefix_fg}
+
+[module/ram]
+	type     = internal/memory
+	interval = 3
+
+	format           = <label>
+	label            = "%percentage_used%%"
+	label-background = ${colors.modules_bg}
+	label-foreground = ${colors.modules_fg}
+	label-padding    = 1
+
+	format-prefix = 
+
+	format-prefix-padding    = 1
+	format-prefix-background = ${colors.ram_p_bg}
+	format-prefix-foreground = ${colors.modules_prefix_fg}
+
+
+#[module/essid]
+#	inherit = module/network
+#
+#	format-connected = <label-connected>
+#
+#	format-connected-prefix              = ""
+#	format-connected-prefix-padding      = 1
+#	format-connected-prefix-padding-left = 1
+#	format-connected-prefix-background   = ${xrdb:color0}
+#	format-connected-prefix-foreground   = ${xrdb:color5}
+#
+#	label-connected               = "%essid%"
+#	label-connected-background    = ${xrdb:color0}
+#	label-connected-foreground    = ${xrdb:color5}
+#	label-connected-padding       = 1
+#	label-connected-padding-right = 1
+#
+#	ramp-signal-background    = ${xrdb:color0}
+#	ramp-signal-foreground    = ${xrdb:color5}
+#	ramp-connected-foreground = ${xrdb:color5}
+#	ramp-signal-padding       = 1
+#
+#	format-disconnected = <label-disconnected>
+#
+#	format-disconnected-prefix              = ""
+#	format-disconnected-prefix-padding      = 1
+#	format-disconnected-prefix-padding-left = 1
+#	format-disconnected-prefix-background   = ${xrdb:color0}
+#	format-disconnected-prefix-foreground   = ${xrdb:color7}
+#
+#	label-disconnected               = "DISCONNECTED"
+#	label-disconnected-background    = ${xrdb:color0}
+#	label-disconnected-foreground    = ${xrdb:color7}
+#	label-disconnected-padding       = 1
+#	label-disconnected-padding-right = 1
+#
+#
+[module/down]
+	inherit = module/wireless-network
+
+	format-connected = <label-connected>
+# Symbols not used:   ,  
+	format-connected-prefix            	= 
+	format-connected-prefix-font		= 2
+	format-connected-prefix-background 	= ${colors.down_p_bg}
+	format-connected-prefix-foreground 	= ${colors.modules_prefix_fg}
+	format-connected-prefix-padding    	= 1
+
+	label-connected              	= %downspeed%
+	label-connected-background  	= ${colors.modules_bg}
+	label-connected-foreground   	= ${colors.modules_fg}
+	label-connected-padding		= 1
+
+[module/up]
+	inherit	= module/wireless-network
+
+	format-connected = <label-connected>
+
+	format-connected-prefix			= 
+	format-connected-prefix-font		= 2
+	format-connected-prefix-background	= ${xrdb:color12}
+	format-connected-prefix-foreground	= ${colors.modules_prefix_fg}
+	format-connected-prefix-padding		= 1
+
+	label-connected			= %upspeed%
+	label-connected-background	= ${colors.modules_bg}
+	label-connected-foreground	= ${colors.modules_fg}
+	label-connected-padding		= 1
+[module/padding]
+	type               = custom/text
+	content            = ||
+	content-padding    = 1
+	content-foreground = #000f0f0f
+	content-background = #000f0f0f
+
+[module/paddinglite]
+	type               = custom/text
+	content            = |
+	content-padding    = .5
+	content-foreground = ${xrdb:color18}
+	content-background = #00000000
+
+[module/workspaces]
+	type            = internal/bspwm
+	format          = <label-state> <label-mode> 
+	index-sort      = true
+	wrapping-scroll = false
+	strip-wsnumbers = true
+
+	label-mode-background = ${xrdb:color18}
+	label-mode-foreground = ${xrdb:color7}
+	label-mode-padding    = 1
+
+	label-focused            = +
+	label-focused-background = ${xrdb:color18}
+	label-focused-foreground = ${xrdb:color3}
+	label-focused-padding    = 1
+
+	label-unfocused            = -
+	label-unfocused-background = ${xrdb:color18}
+	label-unfocused-foreground = ${xrdb:color8}
+	label-unfocused-padding    = 1
+
+	label-visible            = -
+	label-visible-background = ${xrdb:color18}
+	label-visible-foreground = ${xrdb:color7}
+	label-visible-padding    = 1
+
+	label-urgent            = -
+	label-urgent-background = ${xrdb:color18}
+	label-urgent-foreground = ${xrdb:color1}
+	label-urgent-padding    = 1
+	
+	label-empty		= 
+	label-empty-padding	= 0
+	
+	pin-workspaces = true
+
+[module/mon2]
+	type            = internal/bspwm
+	format          = <label-state><label-mode>
+	index-sort      = true
+	wrapping-scroll = false
+	strip-wsnumbers = true
+
+	label-mode-background = #000f0f0f
+	label-mode-foreground = ${xrdb:color7}
+	label-mode-padding    = 1
+
+	label-focused            = %name%
+	label-focused-background = #000f0f0f
+	label-focused-foreground = ${xrdb:color2}
+	label-focused-padding    = 1
+
+	label-unfocused            = %name%
+	label-unfocused-background = #000f0f0f
+	label-unfocused-foreground = ${xrdb:color7}
+	label-unfocused-padding    = 1
+
+	label-visible            = %name%
+	label-visible-background = #000f0f0f
+	label-visible-foreground = ${xrdb:color7}
+	label-visible-padding    = 1
+
+	label-urgent            = •
+	label-urgent-background = ${xrdb:color7}
+	label-urgent-foreground = ${xrdb:color1}
+	label-urgent-padding    = 1
+
+	pin-workspaces = true
+
+
+[module/openbox]
+	type                      = internal/xworkspaces
+	pin-workspaces            = true
+	enable-click              = false
+	enable-scroll             = false
+	format                    = <label-state>
+	label-monitor             = %name%
+	label-active              = %icon%%name%
+	label-active-foreground   = ${colors.obfg}
+	label-active-background   = ${colors.obbg}
+	label-active-underline    = #fba922
+	label-active-padding      = 1
+	label-occupied            = %name%
+	label-occupied-background = ${colors.obbg}
+	label-occupied-padding    = 1
+	label-urgent              = %index%
+	label-urgent-foreground   = #000000
+	label-urgent-background   = #bd2c40
+	label-urgent-underline    = #9b0a20
+	label-empty               = %name%
+	label-empty-padding       = 1
+	label-empty-background    = ${colors.obibg}
+	label-empty-foreground    = ${colors.obifg}
+
+[module/backlight]
+	type = internal/backlight
+
+	output = LVDS-1
+
+	card          = acpi_video0
+	enable-scroll = false
+
+	format        = <label>
+	format-prefix = 
+
+	format-prefix-padding    = 1
+	format-prefix-background = ${colors.cpu_p_bg}
+	format-prefix-foreground = ${colors.modules_prefix_fg}
+
+	label            = %percentage%%
+	label-background = ${colors.modules_bg}
+	label-foreground = ${colors.modules_fg}
+	label-padding    = 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#[bar/mybar]
+#monitor =
+#
+#width = 100%
+#height = 16pt
+#
+#background = ${colors.background}
+#foreground = ${colors.foreground}
+#
+#modules-right = date
+#
+#[bar/example]
+#width = 100%
+#height = 24pt
+#radius = 6
+#
+#; dpi = 96
+#
+#background = ${colors.background}
+#foreground = ${colors.foreground}
+#
+#line-size = 3pt
+#
+#border-size = 4pt
+#border-color = #00000000
+#
+#padding-left = 0
+#padding-right = 1
+#
+#module-margin = 1
+#
+#separator = |
+#separator-foreground = ${colors.disabled}
+#
+#font-0 = monospace;2
+#
+#modules-left = xworkspaces xwindow
+#modules-right = filesystem pulseaudio xkeyboard memory cpu wlan eth date
+#
+#cursor-click = pointer
+#cursor-scroll = ns-resize
+#
+#enable-ipc = true
+#
+#; wm-restack = generic
+#; wm-restack = bspwm
+#; wm-restack = i3
+#
+#; override-redirect = true
+#
+#; This module is not active by default (to enable it, add it to one of the
+#; modules-* list above).
+#; Please note that only a single tray can exist at any time. If you launch
+#; multiple bars with this module, only a single one will show it, the others
+#; will produce a warning. Which bar gets the module is timing dependent and can
+#; be quite random.
+#; For more information, see the documentation page for this module:
+#; https://polybar.readthedocs.io/en/stable/user/modules/tray.html
+#[module/systray]
+#type = internal/tray
+#
+#format-margin = 8pt
+#tray-spacing = 16pt
+#
+#[module/xworkspaces]
+#type = internal/xworkspaces
+#
+#label-active = %name%
+#label-active-background = ${colors.background-alt}
+#label-active-underline= ${colors.primary}
+#label-active-padding = 1
+#
+#label-occupied = %name%
+#label-occupied-padding = 1
+#
+#label-urgent = %name%
+#label-urgent-background = ${colors.alert}
+#label-urgent-padding = 1
+#
+#label-empty = %name%
+#label-empty-foreground = ${colors.disabled}
+#label-empty-padding = 1
+#
+#[module/xwindow]
+#type = internal/xwindow
+#label = %title:0:60:...%
+#
+#[module/filesystem]
+#type = internal/fs
+#interval = 25
+#
+#mount-0 = /
+#
+#label-mounted = %{F#F0C674}%mountpoint%%{F-} %percentage_used%%
+#
+#label-unmounted = %mountpoint% not mounted
+#label-unmounted-foreground = ${colors.disabled}
+#
+#[module/pulseaudio]
+#type = internal/pulseaudio
+#
+#format-volume-prefix = "VOL "
+#format-volume-prefix-foreground = ${colors.primary}
+#format-volume = <label-volume>
+#
+#label-volume = %percentage%%
+#
+#label-muted = muted
+#label-muted-foreground = ${colors.disabled}
+#
+#[module/xkeyboard]
+#type = internal/xkeyboard
+#blacklist-0 = num lock
+#
+#label-layout = %layout%
+#label-layout-foreground = ${colors.primary}
+#
+#label-indicator-padding = 2
+#label-indicator-margin = 1
+#label-indicator-foreground = ${colors.background}
+#label-indicator-background = ${colors.secondary}
+#
+#[module/memory]
+#type = internal/memory
+#interval = 2
+#format-prefix = "RAM "
+#format-prefix-foreground = ${colors.primary}
+#label = %percentage_used:2%%
+#
+#[module/cpu]
+#type = internal/cpu
+#interval = 2
+#format-prefix = "CPU "
+#format-prefix-foreground = ${colors.primary}
+#label = %percentage:2%%
+#
+#[network-base]
+#type = internal/network
+#interval = 5
+#format-connected = <label-connected>
+#format-disconnected = <label-disconnected>
+#label-disconnected = %{F#F0C674}%ifname%%{F#707880} disconnected
+#
+#[module/wlan]
+#inherit = network-base
+#interface-type = wireless
+#label-connected = %{F#F0C674}%ifname%%{F-} %essid% %local_ip%
+#
+#[module/eth]
+#inherit = network-base
+#interface-type = wired
+#label-connected = %{F#F0C674}%ifname%%{F-} %local_ip%
+#
+#[module/date]
+#type = internal/date
+#interval = 1
+#
+#date = %H:%M
+#date-alt = %Y-%m-%d %H:%M:%S
+#
+#label = %date%
+#label-foreground = ${colors.primary}
+#
+#[settings]
+#screenchange-reload = true
+#pseudo-transparency = true
+#
+#; vim:ft=dosini
